@@ -21,7 +21,7 @@ A backend authentication system built using Node.js, Express.js, MongoDB, and JW
 - Express.js
 - MongoDB
 - JWT
-- bcrypt
+- Node.js `crypto` (password hashing)
 - dotenv
 - Postman
 
@@ -44,12 +44,15 @@ authentication_system/
 ├── package.json
 ├── package-lock.json
 └── server.js
-
+```
 
 ## Installation
 
+1. Clone the repository:
+
 ```bash
-git clone <https://github.com/Radhameenakshi/authentication-system.git>
+git clone https://github.com/Radhameenakshi/authentication-system.git
+cd authentication-system
 ```
 
 2. Install dependencies:
@@ -58,7 +61,7 @@ git clone <https://github.com/Radhameenakshi/authentication-system.git>
 npm install
 ```
 
-3. Configure your environment variables.
+3. Create a `.env` file with your MongoDB connection string and JWT secret (see `src/config/config.js` for the variable names).
 
 4. Start the server:
 
@@ -83,9 +86,9 @@ The authentication flow includes:
 
 ## Security
 
-* Passwords are securely hashed before being stored.
-* JWT is used for authentication.
-* Protected routes require a valid authentication token.
+* Passwords are hashed before being stored.
+* Access tokens expire after 15 minutes; refresh tokens expire after 7 days and are stored in an httpOnly, SameSite=strict cookie.
+* Protected routes require a valid access token.
 
 
 ## API Demo
@@ -110,16 +113,20 @@ Successfully refreshed the access token using the refresh-token endpoint.
 
 <img width="728" height="443" alt="image" src="https://github.com/user-attachments/assets/995aee40-3b8b-4cce-b88f-b06c9fa5e2c9" />
 
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user and receive an access token |
+| GET | `/api/auth/get-me` | Get the current authenticated user |
+| GET | `/api/auth/refresh-token` | Issue a new access token from the refresh-token cookie |
+
+## Roadmap
+
+- Login endpoint
+- Stronger password hashing (bcrypt or argon2)
+- Input validation, rate limiting and automated tests
+
 ## Author
 
 Radha Meenakshi
-
-## License
-
-This project is created for learning and development purposes.
-
-```
-```
-
-
-
